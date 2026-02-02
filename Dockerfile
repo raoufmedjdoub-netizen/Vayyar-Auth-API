@@ -55,6 +55,21 @@ RUN chown -R nodejs:nodejs /app
 # Switch to non-root user
 USER nodejs
 
+# Environment variables documentation
+# Required:
+#   MONGODB_URI      - MongoDB connection string (e.g., mongodb://user:pass@host:27017/db)
+#   JWTSECRET        - JWT signing secret
+#   STORAGE_URL      - MinIO host
+#   STORAGE_KEY      - MinIO access key
+#   STORAGE_SECRET   - MinIO secret key
+# Optional:
+#   PORT             - Server port (default: 5051)
+#   STORAGE_PORT     - MinIO port (default: 9000)
+#   MQTT_HOST        - MQTT broker host
+#   MQTT_PORT        - MQTT broker port (default: 1883)
+#   MQTT_CLIENTID    - MQTT client ID
+#   AGGREGATOR_URL   - Aggregator service URL
+
 # Expose the application port (default: 5051, configurable via PORT env)
 EXPOSE 5051
 

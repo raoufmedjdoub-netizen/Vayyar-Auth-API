@@ -29,8 +29,11 @@ type MongooseConnection = mongoose.Connection
 
 
 export class DbClient {
-    //public static DB_URL = `mongodb://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.HOST}:${process.env.DB_PORT_NUMBER}/${process.env.DB}`;
-    public static DB_URL = `mongodb://ohmcare-user:ohmcare2021adp@localhost:27017/ohmcare`;
+    // Use MONGODB_URI env var, or build from individual components, or fallback to default
+    public static DB_URL = process.env.MONGODB_URI ||
+        (process.env.DB_USER && process.env.DB_PASSWORD && process.env.DB_HOST && process.env.DB_PORT_NUMBER && process.env.DB
+            ? `mongodb://${process.env.DB_USER}:${process.env.DB_PASSWORD}@${process.env.DB_HOST}:${process.env.DB_PORT_NUMBER}/${process.env.DB}`
+            : `mongodb://ohmcare-user:ohmcare2021adp@localhost:27017/ohmcare`);
     public DeviceUser;
     public DeviceInfo;
     public DeviceMqttAuth;
