@@ -80,13 +80,14 @@ export class DeviceService {
       return Promise.reject(AppError(403, "Unauthorized"));
     }
 
-    //SAVE device Data in database (pubkey; mqtt auth; device info)
+    //SAVE device Data in database (pubkey; mqtt auth)
     await this.auth.setDeviceKey(deviceId, registrationRequest.publicKey);
     await this.auth.setDeviceMqttPass(deviceId);
-    await this.deviceRepository.updateDevice(
-      deviceId,
-      registrationRequest.deviceInfo
-    );
+    // Device info is now managed by Ohmguard service in 'sensors' collection
+    // await this.deviceRepository.updateDevice(
+    //   deviceId,
+    //   registrationRequest.deviceInfo
+    // );
 
     const response: RegistrationResponse= {
       connectionDetails: {
